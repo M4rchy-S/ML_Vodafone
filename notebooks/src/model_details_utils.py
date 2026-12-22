@@ -4,20 +4,46 @@ from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+from pathlib import Path
 
 sns.set_theme(style="whitegrid")
 
-def print_scores(y_test, y_pred, model, is_show_figures=True):
+FIGURES_FOLDER_PATH = Path("../reports/figures")
+
+def print_scores(y_test, y_pred, model, title, is_show_figures=True):
     print('Accuracy:', round( accuracy_score(y_test, y_pred), 4) )
+    
     print('ROC-AUC:', round( roc_auc_score(y_test, y_pred), 4) )
+    
     print('F1-Score:', round( f1_score(y_test, y_pred), 4) )
-    print('Confusion Matrix:\n', confusion_matrix(y_test, y_pred) )
+    print('Precision:', round( precision_score(y_test, y_pred), 4) )
+    print('Recall:', round( recall_score(y_test, y_pred), 4) )
+    #print('Confusion Matrix:\n', confusion_matrix(y_test, y_pred) )
 
     if is_show_figures:
-        disp = ConfusionMatrixDisplay(confusion_matrix=confusion_matrix(y_test, y_pred), display_labels=model.classes_)
-        disp.plot()
+        fig, axes = plt.subplots(1, 2, figsize=(13, 13))
 
-        RocCurveDisplay.from_predictions(y_test, y_pred)
+        ConfusionMatrixDisplay.from_predictions(
+            y_test,
+            y_pred,
+            display_labels=model.classes_,
+            ax=axes[0],
+            colorbar=False
+        )
+        axes[0].set_title(f"Confusion Matrix (F1-Score={round( f1_score(y_test, y_pred), 4)})")
+
+        RocCurveDisplay.from_predictions(
+            y_test, 
+            y_pred, 
+            ax=axes[1]
+        )
+        axes[1].set_title(f"ROC-Curve (ROC-AUC Score={round( roc_auc_score(y_test, y_pred), 4)})")
+
+        plt.tight_layout()
+        plt.show()
+
+        fig.savefig(FIGURES_FOLDER_PATH / f"{title}.png", dpi=150, bbox_inches="tight")
+
 
 
 def print_importance_coeff(model, X, size_x=10, size_y=47):
