@@ -20,6 +20,7 @@ ML_Vodafone/
 │   ├── 03_LogisticRegressionModel.ipynb
 │   ├── 04_DecisionTreeModel.ipynb
 │   ├── 05_XGBoost.ipynb
+│   ├── 06_Results_Comparison.ipynb
 │   └── src/
 │       └── model_details_utils.py
 └── reports/
