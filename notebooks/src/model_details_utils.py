@@ -1,6 +1,14 @@
-from sklearn.metrics import accuracy_score, roc_auc_score, f1_score, confusion_matrix
-from sklearn.metrics import recall_score, precision_score
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
+from sklearn.metrics import (
+    accuracy_score,
+    auc,
+    average_precision_score,
+    f1_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.metrics import ConfusionMatrixDisplay, PrecisionRecallDisplay, RocCurveDisplay
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
@@ -10,18 +18,20 @@ sns.set_theme(style="whitegrid")
 
 FIGURES_FOLDER_PATH = Path("../reports/figures")
 
-def print_scores(y_test, y_pred, model, title, is_show_figures=True):
+def print_scores(y_test, y_pred, y_score, model, title, is_show_figures=True):
+    pr_precision, pr_recall, _ = precision_recall_curve(y_test, y_score)
+    pr_auc = auc(pr_recall, pr_precision)
+
     print('Accuracy:', round( accuracy_score(y_test, y_pred), 4) )
-    
-    print('ROC-AUC:', round( roc_auc_score(y_test, y_pred), 4) )
-    
+    print('ROC-AUC:', round( roc_auc_score(y_test, y_score), 4) )
+    print('PR-AUC:', round(pr_auc, 4))
+    print('Average Precision (AP):', round( average_precision_score(y_test, y_score), 4) )
     print('F1-Score:', round( f1_score(y_test, y_pred), 4) )
     print('Precision:', round( precision_score(y_test, y_pred), 4) )
     print('Recall:', round( recall_score(y_test, y_pred), 4) )
-    #print('Confusion Matrix:\n', confusion_matrix(y_test, y_pred) )
 
     if is_show_figures:
-        fig, axes = plt.subplots(1, 2, figsize=(13, 13))
+        fig, axes = plt.subplots(1, 3, figsize=(18, 6))
 
         ConfusionMatrixDisplay.from_predictions(
             y_test,
@@ -33,11 +43,20 @@ def print_scores(y_test, y_pred, model, title, is_show_figures=True):
         axes[0].set_title(f"Confusion Matrix (F1-Score={round( f1_score(y_test, y_pred), 4)})")
 
         RocCurveDisplay.from_predictions(
-            y_test, 
-            y_pred, 
+            y_test,
+            y_score,
             ax=axes[1]
         )
-        axes[1].set_title(f"ROC-Curve (ROC-AUC Score={round( roc_auc_score(y_test, y_pred), 4)})")
+        axes[1].set_title(f"ROC Curve (ROC-AUC={round( roc_auc_score(y_test, y_score), 4)})")
+
+        PrecisionRecallDisplay.from_predictions(
+            y_test,
+            y_score,
+            ax=axes[2]
+        )
+        axes[2].set_title(
+            f"Precision-Recall Curve (PR-AUC={round(pr_auc, 4)})"
+        )
 
         plt.tight_layout()
         plt.show()

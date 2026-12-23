@@ -45,28 +45,27 @@ The raw subset contains **17,500 rows and 460 columns**, including the target. I
 
 Each model notebook uses a **75/25 train/test split** with `random_state=42`. Logistic regression and the decision tree use class weights to account for imbalance; XGBoost uses a positive-class weight. Tuned models use five-fold stratified cross-validation on the training split: logistic regression and the decision tree are selected by F1, while XGBoost searches 100 parameter combinations using ROC-AUC.
 
-The table contains the metrics recorded in the notebooks. Each figure link opens the corresponding confusion matrix and ROC plot.
+The table and linked figures show the latest saved notebook results. ROC-AUC, PR-AUC, and Average Precision (AP) use predicted probabilities for class 1; F1, precision, and recall use predicted class labels.
 
-| Model | Accuracy | ROC-AUC* | F1 | Precision | Recall | Test figure |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| Logistic regression (baseline) | 0.7376 | 0.6944 | 0.2878 | 0.1855 | 0.6427 | [Figure](reports/figures/RegularLogisticRegressionModel.png) |
-| Logistic regression (tuned) | 0.7390 | 0.6989 | 0.2916 | 0.1878 | 0.6510 | [Figure](reports/figures/OptimizedLogisticRegressionModel.png) |
-| Decision tree (baseline) | 0.8658 | 0.5525 | 0.1790 | 0.1808 | 0.1773 | [Figure](reports/figures/RegularDecisionTreeClassifier.png) |
-| Decision tree (tuned) | 0.7013 | 0.6746 | 0.2620 | 0.1645 | 0.6427 | [Figure](reports/figures/OptimizedDecisionTreeClassifier.png) |
-| XGBoost (baseline) | 0.8302 | **0.7171** | 0.3611 | 0.2618 | 0.5817 | [Figure](reports/figures/RegularXGBClassifier.png) |
-| XGBoost (tuned) | **0.8647** | 0.7044 | **0.3846** | **0.3078** | 0.5125 | [Figure](reports/figures/OptimizedXGBClassifier.png) |
+| Model | Accuracy | ROC-AUC | PR-AUC | AP | F1 | Precision | Recall | Test figure |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| Logistic regression (baseline) | 0.7376 | 0.7440 | 0.2140 | 0.2155 | 0.2878 | 0.1855 | 0.6427 | [Figure](reports/figures/RegularLogisticRegressionModel.png) |
+| Logistic regression (tuned) | 0.7392 | 0.7449 | 0.2146 | 0.2162 | 0.2917 | 0.1880 | 0.6510 | [Figure](reports/figures/OptimizedLogisticRegressionModel.png) |
+| Decision tree (baseline) | 0.8725 | 0.5612 | 0.2298 | 0.1054 | 0.1960 | 0.2042 | 0.1884 | [Figure](reports/figures/RegularDecisionTreeClassifier.png) |
+| Decision tree (tuned) | 0.7013 | 0.7206 | 0.2703 | 0.1929 | 0.2620 | 0.1645 | 0.6427 | [Figure](reports/figures/OptimizedDecisionTreeClassifier.png) |
+| XGBoost (baseline) | **0.9102** | 0.7937 | 0.2961 | 0.2983 | 0.3044 | **0.4216** | 0.2382 | [Figure](reports/figures/RegularXGBClassifier.png) |
+| XGBoost (tuned) | 0.8647 | **0.8190** | **0.3148** | **0.3171** | **0.3846** | 0.3078 | **0.5125** | [Figure](reports/figures/OptimizedXGBClassifier.png) |
 
-The tuned XGBoost model has the highest F1 and precision among the recorded runs; the baseline XGBoost model has the highest recorded ROC-AUC. Accuracy alone is not a useful selection criterion here because the target is imbalanced.
+The tuned XGBoost model has the best ROC-AUC, PR-AUC, AP, F1, and recall in these runs. The baseline XGBoost model has the best accuracy and precision. Accuracy alone is not a useful selection criterion here because the target is imbalanced.
 
 ### Evaluation caveats
 
-- The saved evaluation helper calculates ROC-AUC and plots the ROC curve from **hard class predictions**, not predicted probabilities. These ROC-AUC values are therefore coarse and should not be interpreted as probability-ranking performance. PR-AUC is not reported in the notebooks.
+- F1, precision, and recall use each estimator's default class predictions; no decision threshold was tuned.
 - The split is not stratified, despite the class imbalance.
 - Preprocessing and missing-value handling are performed on the full dataset before the split, so information from the test rows can influence the prepared data.
-- The baseline XGBoost notebook passes the test split as its early-stopping evaluation set. Its test results are therefore not from a fully untouched holdout.
 - The saved logistic-regression tuning run reports non-finite cross-validation scores for some parameter candidates.
 
-Treat these figures as results from the current notebook runs, not as an unbiased estimate of production performance. A stronger evaluation would fit preprocessing only on training folds, preserve a stratified final holdout, and compute ranking metrics from predicted probabilities.
+Treat these metrics as results from the current notebook runs, not as an unbiased estimate of production performance. A stronger evaluation would fit preprocessing only on training folds and preserve a stratified final holdout.
 
 ## Setup and usage
 
