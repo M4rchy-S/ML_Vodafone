@@ -110,3 +110,37 @@ Start JupyterLab from the repository root, select the **Python (ML Vodafone)** k
 4. `notebooks/04_DecisionTreeModel.ipynb`
 5. `notebooks/05_XGBoost.ipynb`
 
+## Visual test results
+
+Each figure shows the confusion matrix, ROC curve, and precision-recall curve for the corresponding test-set run.
+
+### Logistic regression
+
+**Baseline** — ROC-AUC: 0.7440; PR-AUC: 0.2140; AP: 0.2155; F1: 0.2878.
+
+![Logistic regression baseline test results](reports/figures/RegularLogisticRegressionModel.png)
+
+**Tuned** — ROC-AUC: 0.7449; PR-AUC: 0.2146; AP: 0.2162; F1: 0.2917.
+
+![Tuned logistic regression test results](reports/figures/OptimizedLogisticRegressionModel.png)
+
+### Decision tree
+
+**Baseline** — ROC-AUC: 0.5612; PR-AUC: 0.2298; AP: 0.1054; F1: 0.1960.
+
+![Decision tree baseline test results](reports/figures/RegularDecisionTreeClassifier.png)
+
+**Tuned** — ROC-AUC: 0.7206; PR-AUC: 0.2703; AP: 0.1929; F1: 0.2620.
+
+![Tuned decision tree test results](reports/figures/OptimizedDecisionTreeClassifier.png)
+
+### XGBoost
+
+**Baseline** — ROC-AUC: 0.7937; PR-AUC: 0.2961; AP: 0.2983; F1: 0.3044.
+
+![Baseline XGBoost test results](reports/figures/RegularXGBClassifier.png)
+
+**Tuned** — ROC-AUC: 0.8190; PR-AUC: 0.3148; AP: 0.3171; F1: 0.3846.
+
+![Tuned XGBoost test results](reports/figures/OptimizedXGBClassifier.png)
+
