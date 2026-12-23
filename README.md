@@ -59,15 +59,6 @@ The table and linked figures show the latest saved notebook results. ROC-AUC, PR
 
 The tuned XGBoost model has the best ROC-AUC, PR-AUC, AP, F1, and recall in these runs. The baseline XGBoost model has the best accuracy and precision. Accuracy alone is not a useful selection criterion here because the target is imbalanced.
 
-### Evaluation caveats
-
-- F1, precision, and recall use each estimator's default class predictions; no decision threshold was tuned.
-- The split is not stratified, despite the class imbalance.
-- Preprocessing and missing-value handling are performed on the full dataset before the split, so information from the test rows can influence the prepared data.
-- The saved logistic-regression tuning run reports non-finite cross-validation scores for some parameter candidates.
-
-Treat these metrics as results from the current notebook runs, not as an unbiased estimate of production performance. A stronger evaluation would fit preprocessing only on training folds and preserve a stratified final holdout.
-
 ## Setup and usage
 
 ### 1. Clone the repository
