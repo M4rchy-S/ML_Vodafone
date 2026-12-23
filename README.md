@@ -72,7 +72,7 @@ Treat these metrics as results from the current notebook runs, not as an unbiase
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/M4rchy-S/ML_Vodafone
 cd ML_Vodafone
 ```
 
@@ -110,4 +110,3 @@ Start JupyterLab from the repository root, select the **Python (ML Vodafone)** k
 4. `notebooks/04_DecisionTreeModel.ipynb`
 5. `notebooks/05_XGBoost.ipynb`
 
-Run each notebook from top to bottom. The model notebooks save their confusion-matrix and ROC plots under `reports/figures/`.
